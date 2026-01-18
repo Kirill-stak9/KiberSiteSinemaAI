@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ai киносоветчик</title>
+    <link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}">
+</head>
+<body>
+    <h1>ai киносоветчик</h1>
+    <p>ведите фразу о своем настроении</p>
+    <form action="/" method="post">
+        <label for="message">напиши как дела:</label><br>
+        <textarea name="message" id="message" rows="4" cols="50" 
+            placeholder="все хорошо" reequired>{{ user_text }}</textarea><br>
+
+        <button type="submit">получить рекомендации</button>
+    </form>
+
+    {% if recommendation %}
+    <div class="result">
+        <h3>рекемендуется:</h3>
+        <P>{{ recommendation }}</P>
+    </div>
+    {% endif %}
+</body>
+</html>
